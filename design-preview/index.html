@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARCEN Architects</title>
+  <meta name="description" content="ARCEN Architects — Architectural Responses to Context, Environment, and Nature. Architecture | Interior | Planning. Studios in Mehsana, Gandhinagar, Ahmedabad and Jamnagar." />
+  <meta name="theme-color" content="#F7F7F7" />
+  <link rel="icon" type="image/png" href="assets/img/arcen-a-256.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sansation:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ INTRO : 3s 360° logo revolve ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__grid"></div>
+    <div class="intro__stage">
+      <canvas id="introCanvas"></canvas>
+      <img class="intro__fallback" src="assets/img/arcen-a-512.png" alt="" />
+    </div>
+    <div class="intro__mark">
+      <div class="intro__word"><span>A</span><span>R</span><span>C</span><span>E</span><span>N</span></div>
+      <div class="intro__sub">ARCHITECTS</div>
+      <div class="intro__bar"><i></i></div>
+      <div class="intro__tag">DREAM <b>|</b> DESIGN <b>|</b> DEVELOP</div>
+    </div>
+    <div class="intro__meta">
+      <span>ROTATION</span><span class="intro__deg" id="introDeg">000°</span>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="lockup" aria-label="ARCEN Architects home">
+      <img src="assets/img/arcen-a-256.png" alt="" class="lockup__a" />
+      <span class="lockup__rule"></span>
+      <span class="lockup__word"><b>ARCEN</b><small>ARCHITECTS</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#meaning">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav__cta" href="https://wa.me/919157170007" target="_blank" rel="noopener">+91 91571 70007</a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <div class="mnav" id="mnav">
+    <a href="#meaning">Studio</a><a href="#services">Services</a><a href="#work">Work</a><a href="#people">People</a><a href="#contact">Contact</a>
+    <p>MEHSANA | GANDHINAGAR | AHMEDABAD | JAMNAGAR</p>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO : pencil site plan → 3D ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__pin">
+        <canvas id="planCanvas" class="hero__canvas"></canvas>
+
+        <!-- drawing-sheet frame -->
+        <div class="sheet" aria-hidden="true">
+          <i class="sheet__tick t1"></i><i class="sheet__tick t2"></i><i class="sheet__tick t3"></i><i class="sheet__tick t4"></i>
+          <div class="sheet__ruler sheet__ruler--top"></div>
+          <div class="sheet__ruler sheet__ruler--left"></div>
+        </div>
+
+        <div class="hero__copy">
+          <p class="eyebrow">ARCHITECTURE <b>|</b> INTERIOR <b>|</b> PLANNING</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Architectural Responses</span></span>
+            <span class="line"><span>to Context, Environment,</span></span>
+            <span class="line"><span>and Nature</span></span>
+          </h1>
+          <div class="hero__rule"></div>
+          <p class="hero__tag">DREAM <b>|</b> DESIGN <b>|</b> DEVELOP</p>
+        </div>
+
+        <!-- stage indicator -->
+        <ol class="stages" id="stages">
+          <li class="is-active"><span>01</span><div><b>DREAM</b><em>Every project begins with a dream.</em></div></li>
+          <li><span>02</span><div><b>DESIGN</b><em>It takes shape through thoughtful design.</em></div></li>
+          <li><span>03</span><div><b>DEVELOP</b><em>It comes to life through systematic development and precise execution.</em></div></li>
+        </ol>
+
+        <!-- title block -->
+        <div class="titleblock" aria-hidden="true">
+          <div class="tb__row tb__row--head"><b>ARCEN</b> ARCHITECTS</div>
+          <div class="tb__row"><span>DRAWING</span><em id="tbDrawing">SITE PLAN</em></div>
+          <div class="tb__row tb__split">
+            <div><span>SCALE</span><em id="tbScale">1 : 200</em></div>
+            <div><span>DRG. NO.</span><em id="tbNo">A-000</em></div>
+          </div>
+          <div class="tb__row tb__split">
+            <div><span>PLOT</span><em>18.00 × 30.00 M</em></div>
+            <div><span>NORTH</span><em>↑</em></div>
+          </div>
+        </div>
+
+        <div class="coords" id="coords" aria-hidden="true">X <em>000.00</em> &nbsp; Y <em>000.00</em></div>
+        <div class="crosshair" id="crosshair" aria-hidden="true"><i class="ch-x"></i><i class="ch-y"></i></div>
+
+        <div class="scrollcue" aria-hidden="true"><span>SCROLL TO BUILD</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 MEANING ============ -->
+    <section class="meaning band" id="meaning">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">01</span>
+          <h2>The Meaning Behind ARCEN</h2>
+          <span class="sec-meta">STUDIO <b>|</b> PHILOSOPHY</span>
+        </header>
+
+        <div class="meaning__grid">
+          <div class="meaning__model">
+            <div class="model-sticky">
+              <canvas id="emblemCanvas"></canvas>
+              <div class="model-cap"><span>MÖBIUS "A"</span><span id="emblemDeg">000°</span></div>
+            </div>
+          </div>
+
+          <div class="meaning__acro">
+            <ul class="acro" id="acro">
+              <li><b>A</b><span>Architectural</span></li>
+              <li><b>R</b><span>Responses to</span></li>
+              <li><b>C</b><span>Context</span></li>
+              <li><b>E</b><span>Environment, and</span></li>
+              <li><b>N</b><span>Nature</span></li>
+            </ul>
+            <p class="lead reveal">The name ARCEN reflects our belief that meaningful architecture emerges from a thoughtful understanding of its surroundings.</p>
+          </div>
+        </div>
+
+        <div class="artsci">
+          <div class="artsci__col reveal">
+            <span class="kicker">ART</span>
+            <h3>Imagination, expression, emotion.</h3>
+            <p>Rooted in the intersection of Art and Science, ARCEN represents the balance between creativity and technical precision. Art brings imagination, expression, and emotion.</p>
+          </div>
+          <div class="artsci__bar"><span>×</span></div>
+          <div class="artsci__col reveal">
+            <span class="kicker">SCIENCE</span>
+            <h3>Logic, rationality, structural discipline.</h3>
+            <p>Science introduces logic, rationality, and structural discipline. Architecture finds its true meaning where these two dimensions converge — creative vision meeting contextual understanding and scientific reasoning.</p>
+          </div>
+        </div>
+
+        <p class="statement reveal">Spaces that are <em>purposeful</em>, <em>timeless</em>, and <em>enduring</em>.</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 SERVICES ============ -->
+    <section class="services" id="services">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">02</span>
+          <h2>Services</h2>
+          <span class="sec-meta">10 VERTICALS <b>|</b> ONE STUDIO</span>
+        </header>
+
+        <div class="svc" id="svcList"><!-- rendered by JS --></div>
+      </div>
+
+      <div class="sectors" aria-label="Sectors served">
+        <div class="sectors__track">
+          <span>RESIDENTIAL</span><b>|</b><span>COMMERCIAL</span><b>|</b><span>HOSPITALITY</span><b>|</b><span>INDUSTRIAL</span><b>|</b><span>INSTITUTIONAL</span><b>|</b><span>GOVERNMENT</span><b>|</b>
+          <span>RESIDENTIAL</span><b>|</b><span>COMMERCIAL</span><b>|</b><span>HOSPITALITY</span><b>|</b><span>INDUSTRIAL</span><b>|</b><span>INSTITUTIONAL</span><b>|</b><span>GOVERNMENT</span><b>|</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 WORK ============ -->
+    <section class="work band" id="work">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">03</span>
+          <h2>Selected Work</h2>
+          <div class="filters" id="filters">
+            <button class="is-on" data-f="all">ALL</button>
+            <button data-f="architecture">ARCHITECTURE</button>
+            <button data-f="interior">INTERIOR</button>
+            <button data-f="planning">PLANNING</button>
+          </div>
+        </header>
+        <p class="note">Design preview — drawings below are placeholders until project photography is supplied.</p>
+        <div class="projects" id="projects"><!-- rendered by JS --></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 PEOPLE ============ -->
+    <section class="people" id="people">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">04</span>
+          <h2>Principal &amp; Partner</h2>
+          <span class="sec-meta">THE STUDIO</span>
+        </header>
+
+        <article class="person reveal">
+          <figure class="portrait"><div class="portrait__ph"><span>PORTRAIT 4:5</span><span>MONOCHROME</span></div></figure>
+          <div class="person__body">
+            <h3>Ar. Ravi K. Patel</h3>
+            <div class="h-rule"></div>
+            <p class="role">PRINCIPAL ARCHITECT</p>
+            <p class="meta">DIPLOMA IN ARCH. <b>|</b> B.ARCH <b>|</b> M.PLAN (GOLD MEDALIST)</p>
+            <p>I am a Gold Medalist and registered architect with COA, IIA, and ITPI, with a strong academic foundation and multidisciplinary expertise in architecture and urban planning. I hold a Diploma in Architecture, a Bachelor of Architecture, and a Master's in Urban and Regional Planning. As the Principal Architect at ARCEN Architects, I lead the practice with a vision to create thoughtful, functional, and context-responsive spaces.</p>
+            <div class="more"><p>Across our offices in Mehsana, Gandhinagar, Ahmedabad, and Jamnagar, I bring together design rigor, technical precision, and a comprehensive understanding of the built environment to deliver meaningful architectural experiences.</p>
+            <p>Architecture is rarely just about building structures; it is about shaping how people experience the world around them. My approach focuses on balancing creativity, functionality, and the unique requirements of every project — transforming ideas through a collaborative process and attention to detail into timeless spaces that enrich everyday life.</p></div>
+            <button class="link-more">READ MORE <i>+</i></button>
+          </div>
+        </article>
+
+        <article class="person person--alt reveal">
+          <figure class="portrait"><div class="portrait__ph"><span>PORTRAIT 4:5</span><span>MONOCHROME</span></div></figure>
+          <div class="person__body">
+            <h3>Ar. Shivangi Ravi Patel</h3>
+            <div class="h-rule"></div>
+            <p class="role">ARCHITECT &amp; PARTNER</p>
+            <p class="meta">B.ARCH <b>|</b> M.PLAN (MASTER OF PLANNING)</p>
+            <p>I am an Architect and Partner at ARCEN Architects, with a dedicated focus on landscape design, Vastu principles, and spatial planning. Holding a Bachelor of Architecture and a Master of Planning, and registered with COA, ITPI, and IIA, I bring a multidisciplinary perspective to the practice.</p>
+            <div class="more"><p>My design philosophy is rooted in creating meaningful connections between people, nature, and the built environment — ensuring every space responds thoughtfully to its context and balances functionality, aesthetics, and nature.</p>
+            <p>With a particular inclination toward nature-inspired design, sustainable practices, and integrating traditional Vastu principles with contemporary architectural thinking, I strive to create spaces that are balanced, purposeful, and enduring.</p></div>
+            <button class="link-more">READ MORE <i>+</i></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 05 PRESENCE ============ -->
+    <section class="presence band" id="presence">
+      <div class="wrap">
+        <header class="sec-head">
+          <span class="sec-num">05</span>
+          <h2>Studio Presence</h2>
+          <span class="sec-meta">GUJARAT <b>|</b> INDIA</span>
+        </header>
+        <div class="presence__grid">
+          <div class="survey" id="survey">
+            <div class="survey__plane" id="surveyPlane"><!-- pins by JS --></div>
+          </div>
+          <ul class="cities" id="cities"><!-- by JS --></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <header class="sec-head sec-head--rev">
+          <span class="sec-num">06</span>
+          <h2>Begin a Project</h2>
+          <span class="sec-meta">DREAM <b>|</b> DESIGN <b>|</b> DEVELOP</span>
+        </header>
+
+        <div class="contact__grid">
+          <div class="contact__info">
+            <p class="contact__lead">Every project begins with a conversation about site, brief, and context.</p>
+            <dl>
+              <dt>PHONE / WHATSAPP</dt><dd><a href="https://wa.me/919157170007" target="_blank" rel="noopener">+91 91571 70007</a></dd>
+              <dt>EMAIL</dt><dd><a href="mailto:arcenarchitects@gmail.com">arcenarchitects@gmail.com</a></dd>
+              <dt>MEHSANA STUDIO</dt><dd>A-211, Trogon Two, R. Road,<br/>Mehsana, Gujarat, IN 384002</dd>
+              <dt>WEB</dt><dd>www.arcenarchitects.com</dd>
+            </dl>
+          </div>
+
+          <form class="form" id="form" novalidate>
+            <div class="field"><input id="f-name" required placeholder=" " /><label for="f-name">NAME</label></div>
+            <div class="field"><input id="f-phone" type="tel" required placeholder=" " /><label for="f-phone">PHONE</label></div>
+            <div class="field"><input id="f-email" type="email" placeholder=" " /><label for="f-email">EMAIL</label></div>
+            <div class="field"><input id="f-city" placeholder=" " /><label for="f-city">SITE CITY</label></div>
+            <div class="field field--full">
+              <span class="field__lbl">PROJECT TYPE</span>
+              <div class="chips">
+                <label><input type="radio" name="type" checked /> <span>RESIDENTIAL</span></label>
+                <label><input type="radio" name="type" /> <span>COMMERCIAL</span></label>
+                <label><input type="radio" name="type" /> <span>INTERIOR</span></label>
+                <label><input type="radio" name="type" /> <span>PLANNING</span></label>
+                <label><input type="radio" name="type" /> <span>OTHER</span></label>
+              </div>
+            </div>
+            <div class="field field--full"><textarea id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">BRIEF — SITE, AREA, TIMELINE</label></div>
+            <button class="btn" type="submit"><span>SEND ENQUIRY</span><i>→</i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="lockup lockup--foot">
+          <img src="assets/img/arcen-a-256.png" alt="" class="lockup__a" />
+          <span class="lockup__rule"></span>
+          <span class="lockup__word"><b>ARCEN</b><small>ARCHITECTS</small></span>
+        </div>
+        <p class="footer__tag">DREAM <b>|</b> DESIGN <b>|</b> DEVELOP</p>
+      </div>
+      <div class="footer__strip">MEHSANA <b>|</b> GANDHINAGAR <b>|</b> AHMEDABAD <b>|</b> JAMNAGAR</div>
+      <div class="footer__bottom">
+        <a href="https://wa.me/919157170007" target="_blank" rel="noopener">WHATSAPP +91 91571 70007</a>
+        <a href="mailto:arcenarchitects@gmail.com">ARCENARCHITECTS@GMAIL.COM</a>
+        <a href="#" aria-disabled="true">INSTAGRAM</a>
+        <span>© 2026 ARCEN ARCHITECTS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
